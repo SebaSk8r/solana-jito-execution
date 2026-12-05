@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b95a7"/></marker>
+  </defs>
+  <rect width="960" height="430" rx="14" fill="#0f1420"/>
+  <text x="32" y="44" fill="#e6ebf2" font-size="20" font-weight="600">Transaction submission flow</text>
+  <text x="32" y="68" fill="#8b95a7" font-size="13">Server-side, Rust · signed in-process, submitted in parallel</text>
+
+  <g font-size="13">
+    <rect x="32" y="150" width="180" height="84" rx="10" fill="#18202f" stroke="#2c3850"/>
+    <text x="122" y="184" fill="#e6ebf2" text-anchor="middle" font-weight="600">Trade signal</text>
+    <text x="122" y="206" fill="#8b95a7" text-anchor="middle">pump.fun / PumpSwap</text>
+
+    <rect x="262" y="150" width="190" height="84" rx="10" fill="#18202f" stroke="#2c3850"/>
+    <text x="357" y="184" fill="#e6ebf2" text-anchor="middle" font-weight="600">Build &amp; sign</text>
+    <text x="357" y="206" fill="#8b95a7" text-anchor="middle">in-process keypair · Base64</text>
+
+    <rect x="512" y="96" width="230" height="70" rx="10" fill="#132a26" stroke="#2f7d6b"/>
+    <text x="627" y="125" fill="#e6ebf2" text-anchor="middle" font-weight="600">Jito JSON-RPC sendTransaction</text>
+    <text x="627" y="147" fill="#7fd1bb" text-anchor="middle" font-size="12">POST /api/v1/transactions · x-jito-auth</text>
+
+    <rect x="512" y="182" width="230" height="70" rx="10" fill="#132a26" stroke="#2f7d6b"/>
+    <text x="627" y="211" fill="#e6ebf2" text-anchor="middle" font-weight="600">Jito gRPC SendBundle</text>
+    <text x="627" y="233" fill="#7fd1bb" text-anchor="middle">tipped bundle · returns bundle ID</text>
+
+    <rect x="512" y="268" width="230" height="70" rx="10" fill="#18202f" stroke="#2c3850"/>
+    <text x="627" y="297" fill="#e6ebf2" text-anchor="middle" font-weight="600">Other RPC providers</text>
+    <text x="627" y="319" fill="#8b95a7" text-anchor="middle">sendTransaction · Base64</text>
+
+    <rect x="792" y="150" width="140" height="84" rx="10" fill="#18202f" stroke="#2c3850"/>
+    <text x="862" y="184" fill="#e6ebf2" text-anchor="middle" font-weight="600">Reconcile</text>
+    <text x="862" y="206" fill="#8b95a7" text-anchor="middle">signature / bundle ID</text>
+  </g>
+
+  <g stroke="#8b95a7" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <path d="M212,192 L258,192"/>
+    <path d="M452,192 C480,192 480,131 508,131"/>
+    <path d="M452,192 L508,217"/>
+    <path d="M452,192 C480,192 480,303 508,303"/>
+    <path d="M742,131 C766,131 766,180 788,184"/>
+    <path d="M742,217 L788,200"/>
+    <path d="M742,303 C766,303 766,214 788,214"/>
+  </g>
+  <text x="32" y="400" fill="#5d6779" font-size="12">Green: Jito Block Engine paths. The UUID is sent only in the x-jito-auth header of JSON-RPC send requests, never in the URL.</text>
+</svg>
